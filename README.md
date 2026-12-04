@@ -35,6 +35,11 @@ was tested locally against the kit's practice trials.
 | Texel PST (λ=0.001), PVS, 20k nodes | 1298 |
 | Texel PST (λ=0.0003), PVS, 20k nodes | 1413 |
 
+Verified on the exact committed `main.py` (same engine, compressed): trials
+0–2 gave Elo **1409 / 1418 / 1363 (mean 1397)** — 72 games, 13 won, 54 drawn,
+5 lost — with total think 286–315 s of the 360 s trial clock and a max single
+move of 573 ms. A re-run of trial 0 on the final revised file gave 1454.
+
 ## Licence
 
 MIT — see `LICENSE`.
