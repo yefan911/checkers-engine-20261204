@@ -1,0 +1,40 @@
+# Tiny Checkers Engine
+
+A checkers engine (8x8 English draughts, OpenSpiel dialect) in under 4 KB of
+Python, written for the make.fun competition "The strongest checkers engine in
+4 KB of Python".
+
+## Engine
+
+`main.py` is the whole engine: a bitboard alpha-beta search with
+
+- PVS (principal variation search) with iterative deepening,
+- a fixed node budget of 20,000 nodes per move (never time-based, so trials
+  replay deterministically),
+- quiescence through every forced capture,
+- a transposition table, killer moves and a history table for move ordering,
+- an evaluation of material (man 100, king 130) plus piece-square terms and a
+  trade term — the piece-square table was tuned by Texel's method (logistic
+  regression on game outcomes) against the house ladder's own table.
+
+It talks to the trial environment over HTTP (`MAKEFUN_ENV_URL`), plays every
+game of the trial, and calls no model or other service. Python 3.13 standard
+library only.
+
+The source is stored compressed (zlib + base85) inside `main.py` so the file
+fits the 4,096-byte cap; the stub at the top unpacks and executes it. The
+uncompressed source is identical in behaviour to the development version that
+was tested locally against the kit's practice trials.
+
+## Local practice results (kit trials 0–2, mean Elo)
+
+| Engine | Elo |
+|---|---|
+| House eval, plain alpha-beta, 20k nodes | 1262 |
+| House eval, PVS, 20k nodes | 1272 |
+| Texel PST (λ=0.001), PVS, 20k nodes | 1298 |
+| Texel PST (λ=0.0003), PVS, 20k nodes | 1413 |
+
+## Licence
+
+MIT — see `LICENSE`.
